@@ -50,10 +50,10 @@ const {
 
     <script>
       // Runs on first load and after every client-side navigation.
-      // Only animate nav/footer on the opening load; show them at once when navigating between pages.
-      // after-swap runs before the new page paints, so there is no flash.
+      // The reveal animation plays only on the opening load. On route changes, show everything at once.
+      // after-swap runs before the new page paints, so nothing flashes or replays.
       document.addEventListener('astro:after-swap', () => {
-        document.querySelectorAll('.reveal-late').forEach((el) => el.classList.add('is-visible'));
+        document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
       });
 
       document.addEventListener('astro:page-load', () => {
