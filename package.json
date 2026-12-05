@@ -9,9 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro",
-    "resume:build": "typst compile resume/resume.typ public/resume.pdf",
-    "resume:watch": "typst watch resume/resume.typ public/resume.pdf"
+    "astro": "astro"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
@@ -19,5 +17,8 @@
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
     "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@myriaddreamin/typst-ts-node-compiler": "^0.7.0"
   }
 }

@@ -3,19 +3,10 @@
 Source of truth for `/resume.pdf`.
 
 - `data.yaml`: all content (experience, projects, skills, education). Edit this.
-- `resume.typ`: layout only. No need to touch it for content changes.
+- `resume.typ`: layout only.
+- `fonts/`: Tinos, a free metric clone of Times New Roman (SIL OFL).
 
-## Local build
+The PDF is generated automatically by `integrations/resume.ts`:
 
-Requires [Typst](https://typst.app) (`brew install typst`).
-
-```sh
-bun run resume:build   # compile to public/resume.pdf
-bun run resume:watch   # recompile on save
-```
-
-## Auto-rebuild
-
-Pushing a change under `resume/**` to `main` runs `.github/workflows/resume.yml`,
-which recompiles `public/resume.pdf` and opens a PR with the updated PDF.
-Merge it, then deploy (`vercel deploy --prod`) to publish.
+- `bun run dev`: open `/resume.pdf`, edits show on refresh.
+- `bun run build` / `vercel deploy --prod`: writes `dist/resume.pdf`.

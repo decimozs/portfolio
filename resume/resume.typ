@@ -1,9 +1,10 @@
 // Resume layout — content lives entirely in data.yaml.
-// Build: bun run resume:build   (typst compile resume/resume.typ public/resume.pdf)
-// Watch: bun run resume:watch   (recompile on save)
+// Built automatically: `bun run dev` serves it live at /resume.pdf,
+// `bun run build` (and every Vercel deploy) writes dist/resume.pdf.
 
 #set page(margin: (x: 1.3cm, y: 0.9cm))
-#set text(font: "Times New Roman", size: 9.3pt)
+// Tinos (resume/fonts) is a free, metric-identical clone of Times New Roman.
+#set text(font: "Tinos", size: 9.3pt)
 #set par(leading: 0.58em, spacing: 0.5em)
 #set list(spacing: 0.34em, indent: 0.4em)
 #set block(spacing: 0.5em)

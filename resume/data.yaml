@@ -1,5 +1,5 @@
 # Resume data — the single source of truth.
-# Edit this file, then run `bun run resume:build` (or `bun run resume:watch` for live reload).
+# Edit this file. /resume.pdf rebuilds automatically on `bun run dev` (refresh) and on every deploy.
 # Layout lives in resume.typ — no need to touch that file for content changes.
 
 profile:
