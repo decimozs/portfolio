@@ -33,11 +33,14 @@ const {
     >
       <div class="px-6 pt-28 pb-14 md:pt-36">
         <div class="mx-auto w-full max-w-xl">
-          <Nav />
+          <!-- Nav and footer reveal after the page content on first load. -->
+          <div class="reveal reveal-late" style="--delay:550ms">
+            <Nav />
+          </div>
           <main class="flex flex-col gap-10">
             <slot />
           </main>
-          <footer class="mt-16">
+          <footer class="reveal reveal-late mt-16" style="--delay:900ms">
             <Row label="© 2026" meta="Pasig, PH" />
           </footer>
         </div>
@@ -47,7 +50,14 @@ const {
 
     <script>
       // Runs on first load and after every client-side navigation.
+      // Only animate nav/footer on the opening load; show them at once when navigating between pages.
+      // after-swap runs before the new page paints, so there is no flash.
+      document.addEventListener('astro:after-swap', () => {
+        document.querySelectorAll('.reveal-late').forEach((el) => el.classList.add('is-visible'));
+      });
+
       document.addEventListener('astro:page-load', () => {
+
         // Blur-fade reveal on scroll.
         const io = new IntersectionObserver(
           (entries) => {
