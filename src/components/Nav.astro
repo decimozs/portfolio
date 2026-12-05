@@ -1,0 +1,35 @@
+---
+import { cleanPath } from '../lib/path';
+
+const links = [
+  { href: '/', label: 'Index', tip: 'Back to the start.' },
+  { href: '/work', label: 'Work', tip: 'Roles, projects and open source.' },
+  { href: '/about', label: 'About', tip: 'Background, awards and how to reach me.' },
+];
+
+const path = cleanPath(Astro.url.pathname);
+---
+
+<nav aria-label="Primary" class="-ml-3.5 mb-8 flex items-center gap-1">
+  {
+    links.map((l) => (
+      <a
+        href={l.href}
+        aria-current={path === l.href ? 'page' : undefined}
+        data-cursor={l.tip}
+        class="relative isolate rounded-full px-3.5 py-1.5 text-[15px] text-neutral-500 transition-[color,transform] duration-150 hover:text-foreground active:scale-[0.97] aria-[current=page]:text-foreground dark:text-neutral-400"
+      >
+        {
+          path === l.href && (
+            <span
+              aria-hidden="true"
+              transition:name="nav-pill"
+              class="absolute inset-0 -z-10 rounded-full bg-black/[0.06] dark:bg-white/10"
+            />
+          )
+        }
+        {l.label}
+      </a>
+    ))
+  }
+</nav>

@@ -1,0 +1,19 @@
+---
+// Three-column row: muted label | content | right-aligned meta (year, action).
+interface Props {
+  label: string;
+  meta?: string;
+}
+
+const { label, meta } = Astro.props;
+---
+
+<div
+  class="grid grid-cols-[5.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 text-[15px] leading-snug sm:grid-cols-[7rem_minmax(0,1fr)_auto]"
+>
+  <span class="text-neutral-400">{label}</span>
+  <span class="text-neutral-500 dark:text-neutral-400"><slot /></span>
+  <span class="text-right tabular-nums text-neutral-400">
+    <slot name="meta">{meta}</slot>
+  </span>
+</div>

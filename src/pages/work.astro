@@ -1,0 +1,89 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Row from '../components/Row.astro';
+import Section from '../components/Section.astro';
+import Links from '../components/Links.astro';
+
+const jobs = [
+  {
+    company: 'Anervea.ai',
+    role: 'AI Engineer',
+    years: '2026 - Present',
+  },
+  {
+    company: 'Exist',
+    role: 'AI Engineer',
+    years: '2026',
+  },
+  {
+    company: 'Freelance',
+    role: 'Backend Engineer',
+    years: '2024 - 2026',
+  },
+  {
+    company: 'Binspire',
+    role: 'Lead Engineer',
+    years: '2023 - 2025',
+  },
+];
+
+const projects = [
+  {
+    name: 'Regtrace',
+    year: '2026',
+    blurb: 'CLI for benchmarking LLM outputs, with golden-set quality gates that catch regressions in CI.',
+  },
+  {
+    name: 'Ollamaduct',
+    year: '2026',
+    blurb: 'Local-first AI gateway for Ollama with semantic caching and PII redaction. 380+ weekly npm downloads.',
+  },
+  {
+    name: 'Workflow',
+    year: '2025',
+    blurb: 'Multi-agent waste engine that turns rigid collection schedules into a demand-responsive network.',
+  },
+];
+---
+
+<Layout
+  title="Work"
+  description="Experience, projects and open source contributions of Marlon Martin, AI Engineer based in Manila."
+>
+  <Section title="Experience">
+    {
+      jobs.map((j) => (
+        <Row label={j.company} meta={j.years}>
+          <span class="text-foreground">{j.role}</span>
+        </Row>
+      ))
+    }
+  </Section>
+
+  <Section title="Projects">
+    {projects.map((p) => <Row label={p.name} meta={p.year}>{p.blurb}</Row>)}
+    <Row label="">
+      <a
+        href="https://github.com/decimozs?tab=repositories"
+        target="_blank"
+        data-cursor-icon="/logos/github.svg"
+        data-cursor-name="GitHub repositories"
+        class="text-neutral-400 transition-colors duration-150 hover:text-foreground"
+      >
+        Show more
+      </a>
+    </Row>
+  </Section>
+
+  <Section title="Open source">
+    <Row label="Contributor" meta="2023 - Present">
+      <Links
+        items={[
+          { name: 'LangChain.js', href: 'https://www.langchain.com/', icon: '/logos/langchain.png' },
+          { name: 'OSSPH', href: 'https://www.ossph.org/', icon: '/logos/ossph.png' },
+          { name: 'BetterGov.ph', href: 'https://bettergov.ph', icon: '/logos/bettergov.svg' },
+        ]}
+      />
+    </Row>
+  </Section>
+</Layout>

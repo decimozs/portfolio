@@ -1,0 +1,264 @@
+---
+// Custom pointer with a chat-bubble tooltip.
+// Elements with data-cursor="message" show that message (links included).
+// Other links show "[logo] Name ↗" (logo from data-cursor-icon, name from data-cursor-name or link text).
+// Buttons fall back to aria-label.
+// Only active on devices with a fine pointer (mouse/trackpad).
+interface Props {
+  greeting?: string;
+}
+
+const { greeting = "Hi! I'm Marlon, welcome to my website! 👋" } = Astro.props;
+---
+
+<div id="cursor" aria-hidden="true" data-greeting={greeting} transition:persist>
+  <!-- Soft, rounded pointer: one shape stroked twice (outline + body) so every corner is round. -->
+  <svg class="cursor-arrow" width="24" height="24" viewBox="0 0 30 30">
+    <path class="ring" d="M9 9 L21 13.6 L15 15 L13.6 21 Z"></path>
+    <path class="body" d="M9 9 L21 13.6 L15 15 L13.6 21 Z"></path>
+  </svg>
+  <div class="cursor-bubble">
+    <span class="cursor-text"></span>
+  </div>
+</div>
+
+<style is:global>
+  @media (pointer: fine) {
+    html.has-cursor,
+    html.has-cursor * {
+      cursor: none !important;
+    }
+  }
+
+  #cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    will-change: transform;
+  }
+  #cursor.is-on {
+    opacity: 1;
+  }
+
+  /* Arrow: tip sits on the hotspot. Dark on light theme, light on dark theme. */
+  .cursor-arrow {
+    display: block;
+    margin: -5px 0 0 -5px;
+    transform-origin: 7px 7px;
+    transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.25));
+  }
+  .cursor-arrow path {
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .cursor-logo {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+    vertical-align: -2px;
+    border-radius: 4px;
+    object-fit: contain;
+  }
+
+  .cursor-external {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-left: 8px;
+    vertical-align: -1px;
+    opacity: 0.7;
+  }
+
+  .cursor-arrow .ring {
+    fill: #fff;
+    stroke: #fff;
+    stroke-width: 11;
+  }
+  .cursor-arrow .body {
+    fill: #171717;
+    stroke: #171717;
+    stroke-width: 7;
+  }
+  #cursor.is-down .cursor-arrow {
+    transform: scale(0.85);
+  }
+
+  /* Bubble: up and to the right of the arrow, sharp corner facing it. */
+  .cursor-bubble {
+    position: absolute;
+    left: 22px;
+    bottom: 8px;
+    width: max-content;
+    white-space: nowrap;
+    padding: 8px 14px 9px;
+    border-radius: 18px 18px 18px 4px;
+    background: #171717;
+    color: #fafafa;
+    font-size: 15px;
+    line-height: 1.375;
+    letter-spacing: -0.03em;
+    box-shadow: 0 12px 32px -14px rgb(0 0 0 / 0.45);
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(6px) scale(0.96);
+    transform-origin: bottom left;
+    transition:
+      opacity 0.2s cubic-bezier(0.23, 1, 0.32, 1),
+      filter 0.2s cubic-bezier(0.23, 1, 0.32, 1),
+      transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  /* Near the right edge: place the bubble to the left of the arrow instead. */
+  #cursor.flip .cursor-bubble {
+    left: auto;
+    right: 6px;
+    border-radius: 18px 18px 4px 18px;
+    transform-origin: bottom right;
+  }
+  #cursor.has-tip .cursor-bubble {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+
+  .dark .cursor-arrow .ring {
+    fill: #0a0a0a;
+    stroke: #0a0a0a;
+  }
+  .dark .cursor-arrow .body {
+    fill: #fff;
+    stroke: #fff;
+  }
+  .dark .cursor-bubble {
+    background: #f3f3f3;
+    color: #0a0a0a;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor-bubble,
+    .cursor-arrow {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const fine = window.matchMedia('(pointer: fine)').matches;
+  const root = document.getElementById('cursor');
+
+  if (fine && root) {
+    document.documentElement.classList.add('has-cursor');
+    // View Transitions replace <html> attributes on navigation; restore the flag.
+    document.addEventListener('astro:after-swap', () => document.documentElement.classList.add('has-cursor'));
+    const text = root.querySelector<HTMLElement>('.cursor-text')!;
+
+    let x = -100;
+    let y = -100;
+    let frame = 0;
+    const render = () => {
+      frame = 0;
+      root.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      const bubble = root.querySelector<HTMLElement>('.cursor-bubble')!;
+      root.classList.toggle('flip', x + 22 + bubble.offsetWidth > window.innerWidth - 8);
+    };
+
+    const show = (msg: string) => {
+      text.textContent = msg;
+      root.classList.add('has-tip');
+    };
+    // Link tooltip: [logo] Name ↗
+    const showLink = (name: string, icon?: string) => {
+      const parts: Node[] = [];
+      if (icon) {
+        const img = document.createElement('img');
+        img.className = 'cursor-logo';
+        img.src = icon;
+        img.alt = '';
+        parts.push(img);
+      }
+      parts.push(document.createTextNode(name), upRightArrow());
+      text.replaceChildren(...parts);
+      root.classList.add('has-tip');
+    };
+    const hide = () => root.classList.remove('has-tip');
+
+    // Small up-right arrow marking an external link.
+    function upRightArrow() {
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('class', 'cursor-external');
+      svg.setAttribute('viewBox', '0 0 12 12');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '1.6');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', 'M3.5 8.5 8.5 3.5M4.5 3.5h4v4');
+      svg.append(path);
+      return svg;
+    }
+
+    // Buttons without data-cursor fall back to their accessible label.
+    const buttonLabel = (el: Element) => el.getAttribute('aria-label') ?? el.textContent?.trim() ?? '';
+
+    // Greet once per visit on first movement, unless already hovering something.
+    let greeting = sessionStorage.getItem('cursor-greeted') ? '' : (root.dataset.greeting ?? '');
+    let greetTimer = 0;
+    let hovering = false;
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        x = e.clientX;
+        y = e.clientY;
+        root.classList.add('is-on');
+        if (!frame) frame = requestAnimationFrame(render);
+        if (greeting) {
+          const msg = greeting;
+          greeting = '';
+          sessionStorage.setItem('cursor-greeted', '1');
+          if (hovering) return;
+          show(msg);
+          greetTimer = window.setTimeout(hide, 3200);
+        }
+      },
+      { passive: true },
+    );
+
+    document.addEventListener('pointerover', (e) => {
+      const target = e.target as Element;
+      const tagged = target.closest<HTMLElement>('[data-cursor]');
+      const interactive = tagged ?? target.closest('a, button');
+      hovering = Boolean(interactive);
+      if (!interactive) {
+        if (!greetTimer) hide();
+        return;
+      }
+      clearTimeout(greetTimer);
+      greetTimer = 0;
+      const link = target.closest<HTMLAnchorElement>('a[href]');
+      if (link && !link.dataset.cursor) {
+        const { cursorIcon, cursorName } = link.dataset;
+        showLink(cursorName ?? link.textContent?.trim() ?? '', cursorIcon);
+      } else if (tagged) {
+        show(tagged.dataset.cursor ?? '');
+      } else {
+        const label = buttonLabel(interactive);
+        label ? show(label) : hide();
+      }
+    });
+
+    document.addEventListener('pointerdown', () => root.classList.add('is-down'));
+    document.addEventListener('pointerup', () => root.classList.remove('is-down'));
+    document.documentElement.addEventListener('pointerleave', () => root.classList.remove('is-on'));
+    document.documentElement.addEventListener('pointerenter', () => root.classList.add('is-on'));
+  } else {
+    root?.remove();
+  }
+</script>

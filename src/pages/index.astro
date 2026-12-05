@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const inlineLink =
+  'text-foreground underline decoration-neutral-300 underline-offset-2 transition-colors duration-150 hover:decoration-accent dark:decoration-neutral-600';
+---
+
+<Layout>
+  <div class="reveal" style="--delay:60ms">
+    <h1 class="text-[15px] font-semibold">Marlon Martin</h1>
+    <p class="mt-4 max-w-lg text-[15px] leading-relaxed text-neutral-500 dark:text-neutral-400">
+      AI Engineer based in Manila, building conversational AI for life sciences and biopharma at <a
+        class={inlineLink}
+        href="https://www.anervea.ai/"
+        target="_blank"
+        data-cursor-icon="/logos/anervea.png">Anervea.ai</a
+      >. Most of my days go into voice and live agents that sound natural in conversation and stay reliable in
+      production. Before that, I
+      worked mostly in healthcare AI, training computer vision models and neural networks and building real-time
+      AI agents. For the full picture, here's my{' '}
+      <a class={inlineLink} href="/resume.pdf" target="_blank" data-cursor="Full resume as a PDF.">resume</a>.
+    </p>
+    <p class="mt-3.5 max-w-lg text-[15px] leading-relaxed text-neutral-500 dark:text-neutral-400">
+      Outside of work I build developer tools and contribute to open source on{' '}
+      <a class={inlineLink} href="https://github.com/decimozs" target="_blank" data-cursor-icon="/logos/github.svg"
+        >GitHub</a
+      >. As a side quest, I'm slowly getting into triathlon and learning the ropes of swim, bike and run.
+    </p>
+  </div>
+</Layout>

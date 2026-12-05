@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Nav from '../components/Nav.astro';
+import Row from '../components/Row.astro';
+import Cursor from '../components/Cursor.astro';
+import SEO from '../components/SEO.astro';
+
+interface Props {
+  /** Page name, e.g. "Work". Omit on the home page. */
+  title?: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Marlon Martin is an AI Engineer based in Manila, building conversational AI, voice agents and live agents for life sciences and biopharma.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <SEO title={title} description={description} />
+    <ClientRouter />
+  </head>
+  <body class="font-sans font-medium antialiased">
+    <div
+      class="bg-background text-foreground min-h-screen overflow-x-hidden selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-black"
+    >
+      <div class="px-6 pt-28 pb-14 md:pt-36">
+        <div class="mx-auto w-full max-w-xl">
+          <Nav />
+          <main class="flex flex-col gap-10">
+            <slot />
+          </main>
+          <footer class="mt-16">
+            <Row label="© 2026" meta="Pasig, PH" />
+          </footer>
+        </div>
+      </div>
+    </div>
+    <Cursor />
+
+    <script>
+      // Runs on first load and after every client-side navigation.
+      document.addEventListener('astro:page-load', () => {
+        // Blur-fade reveal on scroll.
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-visible');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -10% 0px' },
+        );
+        document.querySelectorAll<HTMLElement>('.reveal').forEach((el) => io.observe(el));
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+---
+// Comma-separated list of names; items with href render as quiet links.
+interface Props {
+  /** icon: path to a small logo shown in the cursor tooltip, as Opens [logo] name. */
+  items: { name: string; href?: string; icon?: string }[];
+}
+
+const { items } = Astro.props;
+const linkClass =
+  'text-foreground underline decoration-transparent underline-offset-2 transition-[text-decoration-color] duration-150 hover:decoration-accent';
+---
+
+{
+  items.map((item, i) => (
+    <>
+      {item.href ? (
+        <a
+          class={linkClass}
+          href={item.href}
+          target={item.href.startsWith('http') ? '_blank' : undefined}
+          data-cursor-icon={item.icon}
+          data-cursor-name={item.icon ? item.name : undefined}
+        >
+          {item.name}
+        </a>
+      ) : (
+        <span>{item.name}</span>
+      )}
+      {i < items.length - 1 && <span class="text-neutral-400">, </span>}
+    </>
+  ))
+}

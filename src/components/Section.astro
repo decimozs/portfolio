@@ -1,0 +1,17 @@
+---
+// Titled group of Rows.
+interface Props {
+  title: string;
+  /** Tailwind gap class between items. */
+  gap?: string;
+}
+
+const { title, gap = 'gap-3.5' } = Astro.props;
+---
+
+<section class="reveal">
+  <h2 class="mb-3 text-[15px] font-semibold">{title}</h2>
+  <div class:list={["flex flex-col", gap]}>
+    <slot />
+  </div>
+</section>

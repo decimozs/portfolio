@@ -1,0 +1,63 @@
+---
+import Row from './Row.astro';
+import Section from './Section.astro';
+
+const quietLink =
+  'text-foreground underline decoration-transparent underline-offset-2 transition-[text-decoration-color] duration-150 hover:decoration-accent';
+
+const email = 'marlonadiguemartin548@gmail.com';
+---
+
+<Section title="Contact">
+  <Row label="Email">
+    <a
+      class:list={[quietLink, '[overflow-wrap:anywhere]']}
+      href={`mailto:${email}`}
+      data-cursor="Send me a message, I usually reply within a day.">{email}</a
+    >
+    <button
+      slot="meta"
+      type="button"
+      data-copy={email}
+      data-cursor="Copy my email to your clipboard."
+      aria-label="Copy email address"
+      class="text-neutral-400 transition-[color,transform] duration-150 hover:text-foreground active:scale-[0.97]"
+    >
+      <span aria-live="polite">Copy</span>
+    </button>
+  </Row>
+  <Row label="GitHub">
+    <a
+      class={quietLink}
+      href="https://github.com/decimozs"
+      target="_blank"
+      data-cursor="Side projects and open source work.">decimozs</a
+    >
+  </Row>
+  <Row label="LinkedIn">
+    <a
+      class={quietLink}
+      href="https://www.linkedin.com/in/decimomartin/"
+      target="_blank"
+      data-cursor="Work history and endorsements.">decimomartin</a
+    >
+  </Row>
+</Section>
+
+<script>
+  // Copy email to clipboard with a brief "Copied" state. Re-binds after each navigation.
+  document.addEventListener('astro:page-load', () =>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    const label = btn.querySelector('span');
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+        if (label) label.textContent = 'Copied';
+        setTimeout(() => label && (label.textContent = 'Copy'), 1500);
+      } catch {
+        if (label) label.textContent = 'Failed';
+      }
+    });
+  }),
+  );
+</script>
