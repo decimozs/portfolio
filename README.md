@@ -1,1 +1,1 @@
-![marlonmartin.com](public/og.png)
+![marlonmartin.com](.github/og-rounded.svg)
