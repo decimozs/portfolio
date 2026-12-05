@@ -1,6 +1,9 @@
 ---
 // Page metadata: title, description, canonical, Open Graph, Twitter card, icons and JSON-LD.
 import { cleanPath } from '../lib/path';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 interface Props {
   title?: string;
@@ -14,7 +17,17 @@ const { title, description, image = '/og.png' } = Astro.props;
 
 const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · AI Engineer`;
 const canonical = new URL(cleanPath(Astro.url.pathname), Astro.site ?? Astro.url).href;
-const imageUrl = new URL(image, Astro.site ?? Astro.url).href;
+// Append a content hash to local images so social platforms and CDNs fetch the new file after it changes.
+const version = (() => {
+  if (/^https?:/.test(image)) return '';
+  try {
+    const bytes = readFileSync(join(process.cwd(), 'public', image));
+    return `?v=${createHash('sha1').update(bytes).digest('hex').slice(0, 8)}`;
+  } catch {
+    return '';
+  }
+})();
+const imageUrl = new URL(image + version, Astro.site ?? Astro.url).href;
 
 const person = {
   '@context': 'https://schema.org',
