@@ -3,15 +3,32 @@
 interface Props {
   label: string;
   meta?: string;
+  /** Turns the label into an external link; icon is the logo shown in the cursor tooltip. */
+  href?: string;
+  icon?: string;
 }
 
-const { label, meta } = Astro.props;
+const { label, meta, href, icon } = Astro.props;
 ---
 
 <div
   class="grid grid-cols-[5.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 text-[15px] leading-snug sm:grid-cols-[7rem_minmax(0,1fr)_auto]"
 >
-  <span class="text-neutral-400">{label}</span>
+  {
+    href ? (
+      <a
+        class="text-neutral-400 underline decoration-transparent underline-offset-2 transition-[color,text-decoration-color] duration-150 hover:text-foreground hover:decoration-accent"
+        href={href}
+        target="_blank"
+        data-cursor-icon={icon}
+        data-cursor-name={icon ? label : undefined}
+      >
+        {label}
+      </a>
+    ) : (
+      <span class="text-neutral-400">{label}</span>
+    )
+  }
   <span class="text-neutral-500 dark:text-neutral-400"><slot /></span>
   <span class="text-right tabular-nums text-neutral-400">
     <slot name="meta">{meta}</slot>

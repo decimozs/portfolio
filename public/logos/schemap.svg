@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <mask id="s">
+    <path d="M50 12 78.3 29.2v41.6L50 88 21.7 70.8V29.2z" fill="#fff" stroke="#fff" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M44 30 68.5 41.5 100 24" fill="none" stroke="#000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M56 70 31.5 58.5 0 76" fill="none" stroke="#000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </mask>
+  <rect class="f" width="100" height="100" fill="#f4f4f5" mask="url(#s)"/>
+</svg>

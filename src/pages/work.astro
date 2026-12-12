@@ -7,11 +7,15 @@ import Links from '../components/Links.astro';
 const jobs = [
   {
     company: 'Anervea.ai',
+    href: 'https://www.anervea.ai/',
+    icon: '/logos/anervea.png',
     role: 'AI Engineer',
     years: '2026 - Present',
   },
   {
     company: 'Exist',
+    href: 'https://exist.com/',
+    icon: '/logos/exist.png',
     role: 'AI Engineer',
     years: '2026',
   },
@@ -29,12 +33,23 @@ const jobs = [
 
 const projects = [
   {
+    name: 'Schemap',
+    href: 'https://schemap.marlonmartin.com/',
+    icon: '/logos/schemap.svg',
+    year: '2026',
+    blurb: 'Interactive maps of any system, written by your coding agent and shared as one HTML file or SVG.',
+  },
+  {
     name: 'Regtrace',
+    href: 'https://regtrace-docs.vercel.app/docs',
+    icon: '/logos/regtrace.png',
     year: '2026',
     blurb: 'CLI for benchmarking LLM outputs, with golden-set quality gates that catch regressions in CI.',
   },
   {
     name: 'Ollamaduct',
+    href: 'https://www.npmjs.com/package/@ollamaduct/gateway',
+    icon: '/logos/npm.png',
     year: '2026',
     blurb: 'Local-first AI gateway for Ollama with semantic caching and PII redaction. 380+ weekly npm downloads.',
   },
@@ -53,7 +68,7 @@ const projects = [
   <Section title="Experience">
     {
       jobs.map((j) => (
-        <Row label={j.company} meta={j.years}>
+        <Row label={j.company} meta={j.years} href={j.href} icon={j.icon}>
           <span class="text-foreground">{j.role}</span>
         </Row>
       ))
@@ -61,7 +76,7 @@ const projects = [
   </Section>
 
   <Section title="Projects">
-    {projects.map((p) => <Row label={p.name} meta={p.year}>{p.blurb}</Row>)}
+    {projects.map((p) => <Row label={p.name} meta={p.year} href={p.href} icon={p.icon}>{p.blurb}</Row>)}
     <Row label="">
       <a
         href="https://github.com/decimozs?tab=repositories"
@@ -80,6 +95,7 @@ const projects = [
       <Links
         items={[
           { name: 'LangChain.js', href: 'https://www.langchain.com/', icon: '/logos/langchain.png' },
+          { name: 'Hono.js', href: 'https://hono.dev/', icon: '/logos/hono.png' },
           { name: 'OSSPH', href: 'https://www.ossph.org/', icon: '/logos/ossph.png' },
           { name: 'BetterGov.ph', href: 'https://bettergov.ph', icon: '/logos/bettergov.svg' },
         ]}
